@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "GitHub Profile Enhancer",
+  "version": "0.1.0",
+  "description": "在 GitHub 用户页面显示来自 Excel/CSV 的姓名、公司、工号等信息。上传 CSV 到扩展即可生效。",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://github.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "GitHub Profile Enhancer"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://github.com/*"],
+      "js": ["content_script.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
